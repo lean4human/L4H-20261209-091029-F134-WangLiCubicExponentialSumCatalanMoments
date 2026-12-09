@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-091029-F134-WangLiCubicExponentialSumCatalanMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an odd prime $p$, define the complete cubic exponential sum and its $2k$-th moment by\n$$\nS_p(m)=\\sum_{a=0}^{p-1}\\exp\\!\\left(2\\pi i\\frac{ma^3+a}{p}\\right),\n\\qquad\nM_k(p)=\\sum_{m=0}^{p-1}|S_p(m)|^{2k}.\n$$\n\nProve that for every fixed positive integer $k$, as $p$ tends to infinity through the odd primes,\n$$\nM_k(p)=\\frac{1}{k+1}\\binom{2k}{k}p^{k+1}\n  +O_k\\!\\left(p^{k+\\frac12}\\right).\n$$",
+          "title": "Wang Li’s conjecture on Catalan moments of cubic exponential sums",
+          "value": "Dividing by $p^{k+1}$ gives the empirical $2k$-th moment of the sums normalized by $\\sqrt{p}$. The conjecture gives the Catalan moments of the semicircle law with an error of order $p^{-1/2}$ for each fixed $k$ across the odd primes."
+        },
+        "zh": {
+          "statement": "对奇素数 $p$，定义完全三次指数和及其 $2k$ 次矩。\n$$\nS_p(m)=\\sum_{a=0}^{p-1}\\exp\\!\\left(2\\pi i\\frac{ma^3+a}{p}\\right),\n\\qquad\nM_k(p)=\\sum_{m=0}^{p-1}|S_p(m)|^{2k}.\n$$\n\n证明对每个固定的正整数 $k$，当 $p$ 沿奇素数趋于无穷时，有\n$$\nM_k(p)=\\frac{1}{k+1}\\binom{2k}{k}p^{k+1}\n  +O_k\\!\\left(p^{k+\\frac12}\\right).\n$$",
+          "title": "Wang Li 的三次指数和卡特兰矩猜想",
+          "value": "除以 $p^{k+1}$，得到各指数和除以 $\\sqrt{p}$ 后的经验 $2k$ 次矩。猜想断言这些矩趋于半圆律的卡特兰矩，并对每个固定的 $k$ 给出沿奇素数一致的 $p^{-1/2}$ 阶误差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wang Li"
+        ],
+        "locator": "Zhang, arXiv:2506.17235v1. §2, unnumbered Conjecture, printed and PDF p. 5, immediately after “Recently, my PhD student Wang Li proposed the following”. Equation (3) is on p. 4.",
+        "path": "README.md",
+        "prior_credit": "Wang Li proposed the conjecture as reported by Wenpeng Zhang. Zhang cites [16]–[18], by W. P. Zhang and D. Han, W. P. Zhang and Y. Y. Meng, and T. T. Wang and W. P. Zhang, for the cases k = 1–4. His discussion on p. 4 also cites H. Zhang and W. P. Zhang [15] for the fourth moment. Zhang reports his own unpublished proof for k = 5, 6. The all-orders estimate can be derived using the rank-two cubic Airy family and the cohomological trace formula.",
+        "revision": "3f41f413767e3a1f57b37b02a31f9c3939eb51eb",
+        "sha256": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d"
+      },
+      "state": "preparing",
+      "target_digest": "604eb479e60770beb59105a40a6c2940c5efe7c57e5d5a5550921316e7872dc8"
+    }
+  }
 }
