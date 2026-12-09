@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_p(m)=\\sum_{a=0}^{p-1}\\exp\\!\\left(2\\pi i\\frac{ma^3+a}{p}\\right)",
+      "id": "cubic-exponential-sum",
+      "lean_fragment": "∑ a ∈ Finset.range p,\n    Complex.exp (2 * (Real.pi : ℂ) * Complex.I *\n      ((m : ℂ) * (a : ℂ) ^ 3 + (a : ℂ)) / (p : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_k(p)=\\sum_{m=0}^{p-1}|S_p(m)|^{2k}",
+      "id": "even-moment",
+      "lean_fragment": "∑ m ∈ Finset.range p, ‖wangLiCubicSum p m‖ ^ (2 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k$ there must be a real $C_k\\ge 0$ and an integer $P_k\\ge 0$ such that for every odd prime $p\\ge P_k$",
+      "id": "fixed-order-odd-prime-domain",
+      "lean_fragment": "∀ k : ℕ, 0 < k →\n    ∃ (C : ℝ) (P : ℕ), 0 ≤ C ∧\n      ∀ p : ℕ, p.Prime → 2 < p → P ≤ p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{k+1}\\binom{2k}{k}p^{k+1}",
+      "id": "catalan-leading-term",
+      "lean_fragment": "((Nat.choose (2 * k) k : ℝ) / ((k : ℝ) + 1)) * (p : ℝ) ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|M_k(p)-\\frac{1}{k+1}\\binom{2k}{k}p^{k+1}\\right|\n \\le C_k p^k\\sqrt p .",
+      "id": "two-sided-error-bound",
+      "lean_fragment": "|wangLiCubicMoment p k -\n          ((Nat.choose (2 * k) k : ℝ) / ((k : ℝ) + 1)) * (p : ℝ) ^ (k + 1)| ≤\n          C * (p : ℝ) ^ k * Real.sqrt (p : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f41f413767e3a1f57b37b02a31f9c3939eb51eb",
+  "reading": {
+    "en": {
+      "contribution": "The target translates the complete complex exponential sum, unnormalized real moment and fixed-order asymptotic into an explicit absolute-error bound uniform over the odd prime tail.",
+      "credit": "Wenpeng Zhang attributes the conjecture to Wang Li in arXiv:2506.17235v1 (2025), §2, p. 5. Zhang cites references [16]–[18] for orders k=1–4 and reports his unpublished proof for k=5 and k=6.",
+      "motivation": "The estimate gives the Catalan even moments of the semicircle law for cubic exponential sums scaled by the square root of the prime, with a quantitative rate at each fixed order.",
+      "statement": "For an odd prime $p$, define the complete cubic exponential sum and its $2k$-th moment by\n$$\nS_p(m)=\\sum_{a=0}^{p-1}\\exp\\!\\left(2\\pi i\\frac{ma^3+a}{p}\\right),\n\\qquad\nM_k(p)=\\sum_{m=0}^{p-1}|S_p(m)|^{2k}.\n$$\n\nProve that for every fixed positive integer $k$, as $p$ tends to infinity through the odd primes,\n$$\nM_k(p)=\\frac{1}{k+1}\\binom{2k}{k}p^{k+1}\n  +O_k\\!\\left(p^{k+\\frac12}\\right).\n$$",
+      "title": "Wang Li’s conjecture on Catalan moments of cubic exponential sums"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留完全指数和与未归一化的偶数阶矩，并用一个对所有充分大奇素数统一的绝对误差不等式表示固定阶数的渐近式。",
+      "credit": "张文鹏在 arXiv:2506.17235v1（2025）第 5 页第 2 节将猜想归于其博士生 Wang Li，引 [16]–[18] 说明 k=1–4，并报告他自己关于 k=5、6 的未发表证明。",
+      "motivation": "将三次指数和除以素数的平方根后，猜想给出半圆律的卡特兰偶数阶矩，并对每个固定阶数给出定量误差界。",
+      "statement": "对奇素数 $p$，定义完全三次指数和及其 $2k$ 次矩。\n$$\nS_p(m)=\\sum_{a=0}^{p-1}\\exp\\!\\left(2\\pi i\\frac{ma^3+a}{p}\\right),\n\\qquad\nM_k(p)=\\sum_{m=0}^{p-1}|S_p(m)|^{2k}.\n$$\n\n证明对每个固定的正整数 $k$，当 $p$ 沿奇素数趋于无穷时，有\n$$\nM_k(p)=\\frac{1}{k+1}\\binom{2k}{k}p^{k+1}\n  +O_k\\!\\left(p^{k+\\frac12}\\right).\n$$",
+      "title": "Wang Li 的三次指数和卡特兰矩猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-091029-F134-WangLiCubicExponentialSumCatalanMoments",
+  "review_scope": {
+    "boundary_cases": "Both finite ranges include zero. The p=3 case is within the odd-prime domain and is handled by the asymptotic cutoff or the finite-error extension. Positive orders exclude k=0.",
+    "correspondence": {
+      "conclusion": "For each fixed positive k a nonnegative real bound constant controls absolute deviation from binom(2k,k)p^(k+1)/(k+1) by C p^k√p on that tail.",
+      "correspondence": "The modulus lies inside the outer sum and is raised to the even power there. The main term uses real division, and the absolute deviation spells out the error on both sides.",
+      "definitions": "The Lean cubic sum uses exp(2πi(ma³+a)/p) over a from zero to p−1, and the moment sums the 2k-th power of its modulus over m from zero to p−1.",
+      "hypotheses": "The moment index is a positive integer. The modulus is an odd prime on a tail whose cutoff may depend on the index.",
+      "reviewer": "site-review-t_qjRNsCBDAY79SMhK1KLKyMWKrs9iE7YKer43L8A3s",
+      "scope": "The target covers the full §2 conjecture credited to Wang Li, across all positive orders and odd prime congruence classes. The §1 Legendre-symbol problems are separately stated on p. 3.",
+      "source_statement": "Zhang, arXiv:2506.17235v1, §2, unnumbered Conjecture on printed and PDF p. 5. Equation (3) and the additive character convention are on p. 4."
+    },
+    "dependencies": "The Lean proposition uses Mathlib’s complex exponential and norm, real square root, natural primality, finite ranges and natural binomial coefficient. These definitions require no substantive estimate as a premise.",
+    "domains": "Natural numbers for p, k, the cutoff and residue representatives, complex numbers for the exponentials, and real numbers for their modulus, moment and error bound.",
+    "nonvacuity": "The odd primes are unbounded, and the rate forces convergence of the normalized fixed-order moment to its specified Catalan number.",
+    "preparer": "site-publication-3f41f413767e3a1f57b37b02a31f9c3939eb51eb",
+    "reviewer": "site-review-t_qjRNsCBDAY79SMhK1KLKyMWKrs9iE7YKer43L8A3s",
+    "source_sha256": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d",
+    "target_digest": "604eb479e60770beb59105a40a6c2940c5efe7c57e5d5a5550921316e7872dc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wang Li"
+    ],
+    "locator": "Zhang, arXiv:2506.17235v1. §2, unnumbered Conjecture, printed and PDF p. 5, immediately after “Recently, my PhD student Wang Li proposed the following”. Equation (3) is on p. 4.",
+    "path": "README.md",
+    "prior_credit": "Wang Li proposed the conjecture as reported by Wenpeng Zhang. Zhang cites [16]–[18], by W. P. Zhang and D. Han, W. P. Zhang and Y. Y. Meng, and T. T. Wang and W. P. Zhang, for the cases k = 1–4. His discussion on p. 4 also cites H. Zhang and W. P. Zhang [15] for the fourth moment. Zhang reports his own unpublished proof for k = 5, 6. The all-orders estimate can be derived using the rank-two cubic Airy family and the cohomological trace formula.",
+    "revision": "3f41f413767e3a1f57b37b02a31f9c3939eb51eb",
+    "sha256": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d"
+  },
+  "source_digest": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d",
+  "sources": {
+    "README.md": {
+      "sha256": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Nat.Prime.Basic\n\nopen scoped BigOperators\n\n/-- The complete cubic sum S(m, 1, 3; p) on the representatives 0 through p - 1. -/\nnoncomputable def wangLiCubicSum (p m : ℕ) : ℂ :=\n  ∑ a ∈ Finset.range p,\n    Complex.exp (2 * (Real.pi : ℂ) * Complex.I *\n      ((m : ℂ) * (a : ℂ) ^ 3 + (a : ℂ)) / (p : ℂ))\n\n/-- The unnormalized moment in Wang Li's conjecture. -/\nnoncomputable def wangLiCubicMoment (p k : ℕ) : ℝ :=\n  ∑ m ∈ Finset.range p, ‖wangLiCubicSum p m‖ ^ (2 * k)\n\n/-- Zhang, arXiv:2506.17235v1, §2, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (C : ℝ) (P : ℕ), 0 ≤ C ∧\n      ∀ p : ℕ, p.Prime → 2 < p → P ≤ p →\n        |wangLiCubicMoment p k -\n          ((Nat.choose (2 * k) k : ℝ) / ((k : ℝ) + 1)) * (p : ℝ) ^ (k + 1)| ≤\n          C * (p : ℝ) ^ k * Real.sqrt (p : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "604eb479e60770beb59105a40a6c2940c5efe7c57e5d5a5550921316e7872dc8"
+  },
+  "target_id": "proposition"
+}

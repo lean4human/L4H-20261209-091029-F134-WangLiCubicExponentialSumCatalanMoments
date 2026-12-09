@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The a=0 term is 1. The a=p−1 term is present, while p is omitted as a second representative of zero.",
+      "clause": "cubic-exponential-sum",
+      "conclusion": "Each complex sum equals the inner expression in the conjecture, with phase (ma³+a)/p and each representative counted once.",
+      "definitions": "Finset.range p supplies the complete residue system, and Complex.exp implements e(y)=exp(2πiy) after the natural indices and p are cast to complex numbers.",
+      "dependencies": "The definition uses the finite sum and the complex exponential with real π and the complex imaginary unit, as supplied by Mathlib.",
+      "hypotheses": "The outer prime condition forces p ≥ 3, so division by p is defined in the complex field. The phase uses the fixed cubic exponent three and the fixed linear coefficient one.",
+      "nonvacuity": "Every admissible p contributes p summands. At p=3 and m=2 the phases are integral multiples of 2πi, giving S₃(2)=3.",
+      "quantifiers": "For every prime in the outer statement and each residue m, the sum runs over all natural representatives a with 0 ≤ a < p.",
+      "scope_and_credit": "Zhang defines e and the general two-term sum in §2, Eq. (3), p. 4. Wang Li’s conjecture on p. 5 sets the linear coefficient to one and explicitly starts at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The m=0 term is included. Its inner sum vanishes by additive orthogonality, so it contributes zero for every positive k.",
+      "clause": "even-moment",
+      "conclusion": "The result is the unnormalized real even moment, with no division by p and no modulus applied after summing over m.",
+      "definitions": "The complex norm is the real modulus of S_p(m), and Lean raises this real number to the natural exponent 2k before summing.",
+      "dependencies": "The finite outer sum uses wangLiCubicSum, the complex norm with codomain ℝ, and natural powers on the reals.",
+      "hypotheses": "The moment index is a positive natural number in the target. Both residue ranges have the same modulus p, with no coprimality restriction on m.",
+      "nonvacuity": "For p=3 the inner sum is three at m=2 and zero for the other residues, giving the nonzero moment 3^(2k).",
+      "quantifiers": "Each admissible prime p and each positive moment index k determine a sum over all m with 0 ≤ m < p.",
+      "scope_and_credit": "The conjecture on p. 5 puts the absolute-value bars around the inner sum and starts the outer sum at m=0. Its preceding eighth-moment example uses a different displayed range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binder omits k=0 and p=2. It permits p=3 whenever the cutoff is at most three. Raising the cutoff removes only finitely many odd primes.",
+      "clause": "fixed-order-odd-prime-domain",
+      "conclusion": "For every positive k the target requires one bound on every odd prime on its tail, covering all allowable congruence classes simultaneously.",
+      "definitions": "A real C with 0 ≤ C is the Big-O constant. A natural P is the cutoff on the original prime variable p.",
+      "dependencies": "The statement uses Mathlib’s natural primality and elementary orders on ℕ and ℝ to spell out the fixed-order Big-O assertion.",
+      "hypotheses": "For a natural prime p, the strict inequality 2 < p is equivalent to oddness. The remaining hypothesis P ≤ p restricts only the asymptotic tail.",
+      "nonvacuity": "The odd primes are unbounded, so for any natural cutoff the quantified domain contains infinitely many primes.",
+      "quantifiers": "The universal positive k precedes the existential C and P, both of which precede the universal prime p. The constants may depend on k and are uniform over the prime tail.",
+      "scope_and_credit": "The p. 5 conjecture says “odd prime” and “any positive integer k”. Writing O_k makes explicit the dependence implicit in its fixed-order asymptotic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the Catalan number is 1 and the leading power is p². At k=2 the Catalan number is 2 and the leading power is p³.",
+      "clause": "catalan-leading-term",
+      "conclusion": "The leading term is p^(k+1) multiplied by the Catalan number binom(2k,k)/(k+1), with the same coefficient in every odd prime class.",
+      "definitions": "Nat.choose computes the central binomial coefficient. Lean casts that coefficient and k to ℝ, so the quotient by k+1 is real division.",
+      "dependencies": "Mathlib’s natural binomial coefficient and the standard natural power on ℝ supply the main term, with casts performed before division.",
+      "hypotheses": "For a positive natural k, the real denominator k+1 is strictly positive, and the prime base p is positive after casting to ℝ.",
+      "nonvacuity": "Because k ≤ 2k the central binomial coefficient is positive, so the leading term is positive at every admissible p.",
+      "quantifiers": "The same Catalan formula is used for every positive k and every odd prime p in its range.",
+      "scope_and_credit": "Wang Li’s p. 5 display gives the central binomial ratio multiplied by p^(k+1) as the leading term for all positive k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every omitted odd prime yields a finite deviation and a positive scale, so including finitely many small odd primes only increases the available constant.",
+      "clause": "two-sided-error-bound",
+      "conclusion": "The absolute inequality bounds both signs of the error at the stated rate and is equivalent to the positive asymptotic claim in the paper.",
+      "definitions": "The absolute value is taken on the real difference between the moment and its leading term. Real.sqrt p supplies the positive half-power factor.",
+      "dependencies": "The inequality combines the real moment, binomial main term, absolute value, real square root and ordered real arithmetic.",
+      "hypotheses": "The prime p is positive, so p^k times its real square root is exactly the positive scale p^(k+1/2). The coefficient C is nonnegative.",
+      "nonvacuity": "After dividing by p^(k+1), the bound is C divided by √p and tends to zero on the unbounded odd primes, prescribing the leading coefficient.",
+      "quantifiers": "For each positive k the same C and P govern the absolute deviation at every odd prime p ≥ P.",
+      "scope_and_credit": "The full O(p^(k+1/2)) assertion is Wang Li’s conjecture. Zhang cites low-order results and reports his unpublished proof for k=5 and k=6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efeec9c9023831ccbb90940749208ca3a053c007191c0dc4c0368106138ae9b1",
+  "repository": "lean4human/L4H-20261209-091029-F134-WangLiCubicExponentialSumCatalanMoments",
+  "reviewer_operation": "site-review-t_qjRNsCBDAY79SMhK1KLKyMWKrs9iE7YKer43L8A3s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the p. 5 display visually and read its text together with Eq. (3) and the definition of e(y) on p. 4. The five clauses cover the entire cubic sum, even moment, quantifiers, Catalan term and two-sided Big-O. The conjecture itself fixes the linear coefficient at one and both ranges at 0 through p−1. The positive-natural binder, odd-prime tail and C p^k√p scale give its fixed-order asymptotic with precisely the indicated exponents. The frozen manuscript preserves Wang Li’s authorship of the conjecture and Zhang’s role as paper author. The cited and reported low-order results leave the source conjecture as the full all-order statement.",
+  "source_digest": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d",
+  "target_id": "proposition"
+}
