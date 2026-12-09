@@ -24,6 +24,30 @@
           "value": "除以 $p^{k+1}$，得到各指数和除以 $\\sqrt{p}$ 后的经验 $2k$ 次矩。猜想断言这些矩趋于半圆律的卡特兰矩，并对每个固定的 $k$ 给出沿奇素数一致的 $p^{-1/2}$ 阶误差。"
         }
       },
+      "review": {
+        "boundary_cases": "Both finite ranges include zero. The p=3 case is within the odd-prime domain and is handled by the asymptotic cutoff or the finite-error extension. Positive orders exclude k=0.",
+        "correspondence": {
+          "conclusion": "For each fixed positive k a nonnegative real bound constant controls absolute deviation from binom(2k,k)p^(k+1)/(k+1) by C p^k√p on that tail.",
+          "correspondence": "The modulus lies inside the outer sum and is raised to the even power there. The main term uses real division, and the absolute deviation spells out the error on both sides.",
+          "definitions": "The Lean cubic sum uses exp(2πi(ma³+a)/p) over a from zero to p−1, and the moment sums the 2k-th power of its modulus over m from zero to p−1.",
+          "hypotheses": "The moment index is a positive integer. The modulus is an odd prime on a tail whose cutoff may depend on the index.",
+          "reviewer": "site-review-t_qjRNsCBDAY79SMhK1KLKyMWKrs9iE7YKer43L8A3s",
+          "scope": "The target covers the full §2 conjecture credited to Wang Li, across all positive orders and odd prime congruence classes. The §1 Legendre-symbol problems are separately stated on p. 3.",
+          "source_statement": "Zhang, arXiv:2506.17235v1, §2, unnumbered Conjecture on printed and PDF p. 5. Equation (3) and the additive character convention are on p. 4."
+        },
+        "dependencies": "The Lean proposition uses Mathlib’s complex exponential and norm, real square root, natural primality, finite ranges and natural binomial coefficient. These definitions require no substantive estimate as a premise.",
+        "domains": "Natural numbers for p, k, the cutoff and residue representatives, complex numbers for the exponentials, and real numbers for their modulus, moment and error bound.",
+        "evidence": {
+          "audit_sha256": "ac093e0d353528f7f0eb4472c8a5152f8486f16fd9550cf80e035832e4ddf98b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efeec9c9023831ccbb90940749208ca3a053c007191c0dc4c0368106138ae9b1"
+        },
+        "nonvacuity": "The odd primes are unbounded, and the rate forces convergence of the normalized fixed-order moment to its specified Catalan number.",
+        "preparer": "site-publication-3f41f413767e3a1f57b37b02a31f9c3939eb51eb",
+        "reviewer": "site-review-t_qjRNsCBDAY79SMhK1KLKyMWKrs9iE7YKer43L8A3s",
+        "source_sha256": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d",
+        "target_digest": "604eb479e60770beb59105a40a6c2940c5efe7c57e5d5a5550921316e7872dc8"
+      },
       "source": {
         "authors": [
           "Wang Li"
@@ -34,7 +58,7 @@
         "revision": "3f41f413767e3a1f57b37b02a31f9c3939eb51eb",
         "sha256": "397bc9f7d99cbbd474ab5aa77fb124b628b1a6e4508fd4ac3ca75ab1eb09148d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "604eb479e60770beb59105a40a6c2940c5efe7c57e5d5a5550921316e7872dc8"
     }
   }
